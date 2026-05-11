@@ -1,0 +1,95 @@
+@reference "../../index.css";
+
+.servicios {
+  /* Tono Soft Sage: Un verde-grisáceo profesional y definido */
+  @apply min-h-screen pt-40 pb-20 relative overflow-hidden;
+  background-color: #e2eeea; 
+}
+
+.container {
+  @apply max-w-7xl mx-auto px-6 relative z-10;
+}
+
+.header {
+  @apply mb-20 text-center;
+}
+
+.badge {
+  @apply bg-emerald-900 text-emerald-50 px-5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-6 inline-block shadow-lg;
+}
+
+.title {
+  @apply text-5xl md:text-6xl font-black text-emerald-950 leading-[1.1] tracking-tighter mb-6;
+}
+
+.highlight {
+  @apply text-emerald-600 italic;
+}
+
+.subtitle {
+  @apply text-emerald-900/70 max-w-2xl mx-auto text-xl font-semibold leading-relaxed;
+}
+
+.grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6;
+}
+
+/* --- TARJETAS --- */
+.card {
+  @apply bg-white border border-emerald-200/50 p-8 rounded-[2.5rem] flex flex-col transition-all duration-500 relative overflow-hidden;
+  box-shadow: 0 10px 20px -10px rgba(5, 150, 105, 0.08);
+}
+
+.card:hover {
+  @apply -translate-y-4 border-emerald-500;
+  box-shadow: 0 40px 60px -20px rgba(5, 150, 105, 0.3);
+}
+
+.cardHeader {
+  @apply flex justify-between items-center mb-10;
+}
+
+/* --- AJUSTE DE COLOR EN LOS NÚMEROS (FUERTE DESDE EL INICIO) --- */
+.number {
+  /* Verde esmeralda 600 con opacidad 0.4 para presencia inmediata */
+  @apply text-4xl font-black text-emerald-600/40 italic transition-all duration-300;
+}
+
+.card:hover .number {
+  /* Se vuelve casi sólido y crece ligeramente al pasar el cursor */
+  @apply text-emerald-600 opacity-100 scale-110;
+}
+
+.techDot {
+  @apply w-3 h-3 bg-emerald-500 rounded-full relative;
+}
+
+.techDot::after {
+  content: "";
+  @apply absolute inset-0 bg-emerald-500 rounded-full animate-ping opacity-40;
+}
+
+.cardTitle {
+  @apply text-2xl font-black text-emerald-950 mb-4 tracking-tight;
+}
+
+.cardDesc {
+  @apply text-emerald-900/60 text-base leading-relaxed mb-10 font-medium;
+}
+
+.btnAction {
+  @apply mt-auto text-xs font-black uppercase tracking-widest text-emerald-700 flex items-center gap-2 transition-all;
+}
+
+.btnAction span {
+  @apply transition-transform duration-300;
+}
+
+.card:hover .btnAction span {
+  @apply translate-x-2;
+}
+
+@media (max-width: 768px) {
+  .servicios { @apply pt-32; }
+  .title { @apply text-4xl; }
+}

@@ -1,0 +1,65 @@
+@reference "../../index.css";
+
+/* --- MODAL DETALLES --- */
+.overlay {
+  @apply fixed inset-0 z-[1100] flex items-center justify-center p-4;
+  background: rgba(10, 20, 15, 0.7);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+.modalContent {
+  @apply bg-white w-full max-w-5xl rounded-[3rem] overflow-hidden relative shadow-2xl;
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.splitLayout { @apply flex flex-col md:flex-row min-h-[550px]; }
+
+.imageColumn { @apply relative w-full md:w-1/2 h-64 md:h-auto overflow-hidden; }
+.sideImg { @apply w-full h-full object-cover; }
+.imgOverlay { @apply absolute inset-0 bg-gradient-to-t from-emerald-950/40 to-transparent; }
+.imgBadge { @apply absolute bottom-8 left-8 bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-[0.2em]; }
+
+.infoColumn { @apply w-full md:w-1/2 p-10 md:p-14 flex flex-col justify-center; }
+.modalTitle { @apply text-4xl font-black text-emerald-950 mb-6 tracking-tighter; }
+.description { @apply text-emerald-900/60 text-base leading-relaxed mb-8; }
+.serviceId { @apply text-emerald-600 text-[10px] font-black uppercase tracking-[0.4em] mb-2 block; }
+
+.benefitsSection h3 { @apply text-[11px] font-black uppercase tracking-widest text-emerald-900/40 mb-4; }
+.benefitsList { @apply space-y-3 mb-10; }
+.benefitsList li { @apply flex items-center gap-3 text-sm font-bold text-emerald-950; }
+.benefitsList li::before { content: "→"; @apply text-emerald-500; }
+
+.closeBtn { @apply absolute top-6 right-8 z-50 text-3xl text-emerald-950/20 hover:text-emerald-950 transition-colors cursor-pointer; }
+
+/* --- BOTÓN Y ANIMACIÓN CARGA --- */
+.actionBtn { @apply w-full bg-emerald-950 text-white py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] transition-all; }
+.actionBtn:not(.loading):hover { @apply bg-emerald-800 -translate-y-1 shadow-xl shadow-emerald-900/20; }
+
+.loading {
+  @apply opacity-70 cursor-wait;
+  background: linear-gradient(90deg, #064e3b, #10b981, #064e3b);
+  background-size: 200% 100%;
+  animation: loadingBar 1.5s infinite linear;
+}
+
+/* --- ÉXITO --- */
+.successState { @apply flex flex-col items-center justify-center text-center py-10; animation: successPop 0.5s ease forwards; }
+.checkIcon { @apply w-20 h-20 bg-emerald-500 text-white rounded-full flex items-center justify-center text-4xl mb-6 shadow-xl shadow-emerald-200; }
+.successTitle { @apply text-2xl font-black text-emerald-950 mb-2; }
+.successText { @apply text-emerald-900/60 text-sm; }
+
+/* --- SEGUNDO MODAL: AGENDAR --- */
+.overlayAgendar { @apply fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-emerald-950/80 backdrop-blur-md; animation: fadeIn 0.3s ease; }
+.modalAgendar { @apply bg-white w-full max-w-lg rounded-[2.5rem] p-12 relative text-center; animation: slideUp 0.4s ease-out; }
+.agendarBadge { @apply bg-emerald-50 text-emerald-600 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4 inline-block; }
+.agendarTitle { @apply text-3xl font-black text-emerald-950 mb-4 tracking-tighter; }
+.agendarDesc { @apply text-emerald-900/60 text-sm mb-8; }
+.placeholderForm { @apply bg-slate-50 border-2 border-dashed border-slate-200 rounded-3xl p-10 mb-8 text-slate-400 font-bold; }
+.confirmBtn { @apply w-full bg-emerald-600 text-white py-4 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] hover:bg-emerald-700 transition-all; }
+
+/* --- KEYFRAMES --- */
+@keyframes loadingBar { 0% { background-position: 100% 0%; } 100% { background-position: -100% 0%; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes successPop { 0% { opacity: 0; transform: scale(0.9); } 100% { opacity: 1; transform: scale(1); } }

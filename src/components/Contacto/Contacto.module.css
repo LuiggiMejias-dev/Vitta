@@ -1,0 +1,131 @@
+@reference "../../index.css";
+
+.contacto {
+  @apply min-h-screen pt-40 pb-20 relative overflow-hidden;
+  background-color: #e2eeea;
+}
+
+.container {
+  @apply max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-20 items-start;
+}
+
+/* IZQUIERDA */
+.infoSide {
+  @apply flex flex-col;
+}
+
+.badge {
+  @apply bg-emerald-900 text-white px-5 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.2em] mb-6 self-start shadow-md;
+}
+
+.title {
+  @apply text-5xl font-black text-emerald-950 leading-[1.1] mb-6 tracking-tighter;
+}
+
+.highlight {
+  @apply text-emerald-600 italic;
+}
+
+.subtitle {
+  @apply text-emerald-900/60 text-lg font-medium mb-10 max-w-md;
+}
+
+.contactDetails {
+  @apply flex flex-col gap-8 mb-12;
+}
+
+.detailItem {
+  @apply flex items-center gap-5 transition-transform duration-300 hover:translate-x-2;
+}
+
+.iconBox {
+  @apply w-12 h-12 bg-white rounded-2xl flex items-center justify-center shadow-sm text-emerald-600 transition-colors duration-300;
+  border: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.detailItem:hover .iconBox {
+  @apply bg-emerald-600 text-white shadow-lg shadow-emerald-600/20;
+}
+
+.detailItem h4 {
+  @apply text-emerald-950 font-black text-[10px] uppercase tracking-widest mb-0.5;
+}
+
+.detailItem p {
+  @apply text-emerald-900/50 text-sm font-semibold;
+}
+
+/* Imagen con borde premium estilo Nosotros */
+.imageWrapper {
+  @apply relative rounded-[2.5rem] overflow-hidden h-56;
+  padding: 8px;
+  background: linear-gradient(145deg, #ffffff 0%, rgba(255, 255, 255, 0.5) 100%);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1);
+}
+
+.sideImg {
+  @apply w-full h-full object-cover grayscale-[0.3] transition-all duration-700;
+  border-radius: calc(2.5rem - 8px);
+}
+
+.imageWrapper:hover .sideImg {
+  @apply grayscale-0 scale-105;
+}
+
+/* FORMULARIO (DERECHA) */
+.formCard {
+  @apply bg-white/70 p-10 rounded-[3.5rem] border border-white backdrop-blur-xl transition-all duration-500 shadow-2xl;
+  box-shadow: 0 30px 60px -20px rgba(5, 150, 105, 0.15);
+}
+
+.formCard:hover {
+  @apply -translate-y-2;
+  box-shadow: 0 45px 90px -25px rgba(5, 150, 105, 0.25);
+}
+
+.form {
+  @apply flex flex-col gap-7;
+}
+
+.inputGroup {
+  @apply flex flex-col gap-2;
+}
+
+.inputGroup label {
+  @apply text-[10px] font-black uppercase tracking-widest text-emerald-900/40 ml-2;
+}
+
+.inputGroup input, 
+.inputGroup select, 
+.inputGroup textarea {
+  @apply bg-emerald-50/30 border border-emerald-100/50 p-4 rounded-2xl outline-none transition-all text-emerald-950 font-medium;
+  border-bottom: 2px solid transparent;
+}
+
+.inputGroup input:focus, 
+.inputGroup select:focus, 
+.inputGroup textarea:focus {
+  @apply bg-white border-emerald-500/30 shadow-lg shadow-emerald-500/5;
+  border-bottom: 2px solid #10b981;
+}
+
+.submitBtn {
+  @apply mt-4 bg-emerald-950 text-white p-5 rounded-2xl font-black text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 transition-all hover:bg-emerald-800 hover:shadow-xl active:scale-95;
+}
+
+.btnDot {
+  @apply w-2 h-2 bg-emerald-400 rounded-full;
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(1.4); }
+}
+
+@media (max-width: 1024px) {
+  .container { @apply gap-14; }
+  .title { @apply text-4xl; }
+  .formCard { @apply p-8; }
+  .imageWrapper { @apply hidden; } /* Ocultamos imagen en tablet/movil para priorizar el form */
+}

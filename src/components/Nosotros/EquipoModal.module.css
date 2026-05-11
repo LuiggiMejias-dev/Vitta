@@ -1,0 +1,87 @@
+@reference "../../index.css";
+
+/* --- CAPA DE SUPERPOSICIÓN --- */
+.overlay {
+  @apply fixed inset-0 z-[1000] flex items-center justify-center p-4;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* --- CONTENIDO DEL MODAL --- */
+.modalContent {
+  @apply bg-white w-full max-w-4xl rounded-[3.5rem] p-10 md:p-14 relative shadow-2xl;
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden; 
+}
+
+/* BOTÓN CERRAR */
+.closeBtn {
+  @apply absolute top-8 right-10 text-3xl text-emerald-950/20 transition-colors cursor-pointer;
+}
+.closeBtn:hover { @apply text-emerald-950; }
+
+/* CABECERA */
+.header { @apply text-center mb-10; }
+.badge {
+  @apply bg-emerald-50 text-emerald-700 px-5 py-1.5 rounded-full inline-block border border-emerald-100 mb-3;
+  @apply text-[9px] font-black uppercase tracking-[0.3em];
+}
+.title { @apply text-3xl font-black text-emerald-950 tracking-tighter; }
+.highlight { @apply text-emerald-600 italic; }
+
+/* GRID DEL EQUIPO */
+.teamGrid { @apply grid grid-cols-1 md:grid-cols-3 gap-6; }
+
+/* --- BLOQUE CORREGIDO: CONTENEDOR DE IMAGEN --- */
+.imageWrapper {
+  @apply flex items-center justify-center; /* Centrado absoluto con Flexbox */
+  @apply relative rounded-[2.5rem] overflow-hidden mb-6 shadow-md aspect-[3/4]; /* Relación de aspecto, no altura fija */
+  border: 1px solid rgba(16, 185, 129, 0.05);
+}
+
+.memberImg {
+  @apply w-full h-full object-cover transition-transform duration-700;
+}
+
+/* --- BLOQUE CORREGIDO: TARJETA Y ESPACIADO --- */
+.memberCard { 
+  @apply cursor-pointer p-4; /* Más padding para "aire" */
+  @apply tracking-[0.05em]; /* Espaciado premium sutil para las letras del nombre */
+}
+
+/* Hover Effect: Zoom y Overlay */
+.memberCard:hover .memberImg { @apply scale-105; }
+
+.memberOverlay {
+  @apply absolute inset-0 bg-emerald-950/20 opacity-0 transition-opacity duration-500 flex items-center justify-center;
+}
+.memberCard:hover .memberOverlay { @apply opacity-100; }
+
+.memberTag {
+  @apply bg-white px-4 py-1.5 rounded-full text-[8px] font-black uppercase tracking-widest text-emerald-900 shadow-lg;
+  @apply transform translate-y-4 transition-transform duration-500;
+}
+.memberCard:hover .memberTag { @apply translate-y-0; }
+
+/* INFORMACIÓN DEL MIEMBRO */
+.memberInfo { @apply text-center; }
+.memberName { @apply text-lg font-black text-emerald-950 mb-0.5; }
+.memberRol { @apply text-[9px] uppercase font-black text-emerald-900/30 tracking-[0.2em]; }
+
+/* --- ANIMACIONES --- */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- RESPONSIVE CORREGIDO --- */
+@media (max-height: 700px) {
+  .modalContent { @apply p-6; }
+  .imageWrapper { @apply aspect-[1/1]; } /* Cambiamos proporción en pantallas pequeñas */
+  .header { @apply mb-6; }
+}
+
+@media (max-width: 768px) {
+  .modalContent { 
+    @apply p-8 rounded-[2.5rem] overflow-y-auto max-h-[85vh]; 
+  }
+}
